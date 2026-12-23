@@ -1,0 +1,25 @@
+Checked 779 declarations in 21 modules, including 638 theorems.
+'N16.vacuum_bell_correlations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N16.wedge_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N16.one_lt_bellCorrelation_wedges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N16.one_lt_bellCorrelation_doubleCones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N16.localAlgebra_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N16.freeFieldVacuum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+N16.vacuum_bell_correlations : ∀ (m : ℝ),
+  0 < m →
+    (∃ H x x_1, ∃ (x_2 : CompleteSpace H), Nonempty (VacuumBellSeparation.FreeFieldVacuum m H)) ∧
+      ∀ (d : ℝ),
+        0 < d →
+          ∃ R₀,
+            0 < R₀ ∧
+              ∀ (H : Type u_1) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+                (V : VacuumBellSeparation.FreeFieldVacuum m H) (O₁ O₂ : Set VacuumBellSeparation.Spacetime),
+                (O₁ = N16.leftWedge ∧ O₂ = N16.rightWedge d ∨
+                    ∃ R t x y,
+                      R₀ ≤ R ∧
+                        dist x y = 2 * R + d ∧
+                          O₁ = VacuumBellSeparation.doubleCone (t, x) R ∧
+                            O₂ = VacuumBellSeparation.doubleCone (t, y) R) →
+                  1 < N16.bellCorrelation V O₁ O₂ ∧
+                    ∀ A ∈ VacuumBellSeparation.localAlgebra V O₁,
+                      ∀ B ∈ VacuumBellSeparation.localAlgebra V O₂, Commute A B
