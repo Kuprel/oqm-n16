@@ -4,7 +4,7 @@
 
 **Answer: yes, if the regions may be large.** For two opposite wedges a violation occurs at every distance $`d\gt 0`$. For two double cones at distance $`d`$ it occurs once their radius is large enough.
 
-**Status, 22 December 2026: proved in Lean 4, with a written proof in [paper.md](paper.md). Not peer reviewed.**
+**Status, 22 December 2026: proved in Lean 4, with a written proof as [PDF](output/pdf/N16.pdf) or [Markdown](paper.md). Not peer reviewed.**
 
 | Result, for every mass $`m\gt 0`$ | Paper | Lean |
 | --- | --- | --- |
@@ -44,6 +44,8 @@ lake env leanchecker N16.Main    # replays a compiled module in Lean's kernel; s
 ```
 
 The expected output of `Audit.lean` is in [output/audit.txt](output/audit.txt).
+
+The PDF is typeset from `paper.md` by [render.py](render.py), which needs [Tectonic](https://tectonic-typesetting.github.io/).
 
 ## Licence of copied code
 
