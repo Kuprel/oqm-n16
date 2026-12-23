@@ -51,19 +51,19 @@ Such a system exists for every $`m\gt 0`$ (the Fock representation). $`\mathfrak
 Put $`C=q-p`$ and $`n=p/C`$. For $`\zeta=x+iy\in\mathbb C`$ let $`W_F(\zeta)=W\big(\tfrac{2}{\sqrt C}(yF_1-xF_2)\big)`$. A short computation gives
 
 ```math
-W_F(\zeta)W_F(w)=e^{i\mathrm{Im}\,(\zeta\bar w)}W_F(\zeta+w),\tag{1}
+W_F(\zeta)W_F(w)=e^{i\mathrm{Im}\,(\zeta\bar w)}W_F(\zeta+w),\qquad(1)
 ```
 
 so $`W_F(\zeta)=e^{\zeta a^*-\bar\zeta a}`$ for an annihilation operator $`a`$, and $`n`$ is its mean occupation number in the vacuum. $`W_F`$ is strongly continuous. If $`F,G`$ are two modes with
 
 ```math
-\langle F,G\rangle=\langle\bar F,\bar G\rangle=0,\qquad\langle\bar F,G\rangle=\langle\bar G,F\rangle=T,\tag{2}
+\langle F,G\rangle=\langle\bar F,\bar G\rangle=0,\qquad\langle\bar F,G\rangle=\langle\bar G,F\rangle=T,\qquad(2)
 ```
 
 then, with $`M=T/\sqrt{C_FC_G}`$,
 
 ```math
-\langle\Omega,W_F(\zeta)W_G(w)\Omega\rangle=\exp\!\big(-(n_F+\tfrac12)|\zeta|^2-(n_G+\tfrac12)|w|^2+2\mathrm{Re}\,(\zeta w\bar M)\big).\tag{3}
+\langle\Omega,W_F(\zeta)W_G(w)\Omega\rangle=\exp\!\big(-(n_F+\tfrac12)|\zeta|^2-(n_G+\tfrac12)|w|^2+2\mathrm{Re}\,(\zeta w\bar M)\big).\qquad(3)
 ```
 
 ## 3. Coherent-state observables
@@ -125,7 +125,7 @@ and $`F=0`$ elsewhere. Here $`G,\zeta`$ are complex and $`\eta`$ is real, all sm
 For $`k\in\mathbb R^2`$ let $`\mu(k)=\sqrt{m^2+k^2}`$, and write momenta as $`p^1=-\mu(k)\sinh\theta`$, $`(p^2,p^3)=k`$. Then $`\omega=\mu\cosh\theta`$ and $`dp^1/\omega=d\theta`$ up to orientation. The Jacobian of $`(y,s)\mapsto(x^0,x^1)`$ is $`y`$ in absolute value. So
 
 ```math
-\kappa F(k,\theta)=\hat\zeta(k)\,e^{ie\mu\sinh\theta}\int G(s)\,H_\eta\big(\sigma\mu\sinh(\theta-s)\big)ds,\qquad\langle F,F'\rangle=\frac1{2(2\pi)^3}\int d^2k\int d\theta\,\overline{\kappa F}\,\kappa F',\tag{4}
+\kappa F(k,\theta)=\hat\zeta(k)\,e^{ie\mu\sinh\theta}\int G(s)\,H_\eta\big(\sigma\mu\sinh(\theta-s)\big)ds,\qquad\langle F,F'\rangle=\frac1{2(2\pi)^3}\int d^2k\int d\theta\,\overline{\kappa F}\,\kappa F',\qquad(4)
 ```
 
 with $`H_\eta(q)=\int\eta(y)e^{iqy}dy`$ and $`\hat\zeta(k)=\int\zeta(z)e^{-ik\cdot z}d^2z`$. The conjugate packet $`\bar F`$ has the profiles $`\bar G,\eta,\bar\zeta`$.
@@ -137,11 +137,11 @@ with $`H_\eta(q)=\int\eta(y)e^{iqy}dy`$ and $`\hat\zeta(k)=\int\zeta(z)e^{-ik\cd
 **Shift in $`s`$.** Let $`g(z)=e^{-z^2/2\tau^2}`$. In the same way, for $`\mu\gt 0`$ and real $`\theta,p`$,
 
 ```math
-\int g(s)e^{ips}H_\eta(-\mu\sinh(\theta-s))ds=e^{-\pi p}\int g(s+i\pi)e^{ips}H_\eta(\mu\sinh(\theta-s))ds,\tag{5}
+\int g(s)e^{ips}H_\eta(-\mu\sinh(\theta-s))ds=e^{-\pi p}\int g(s+i\pi)e^{ips}H_\eta(\mu\sinh(\theta-s))ds,\qquad(5)
 ```
 
 ```math
-\int g(s+i\pi)e^{-ips}H_\eta(\mu\sinh(\theta-s))ds=e^{-\pi p}\int g(s)e^{-ips}H_\eta(-\mu\sinh(\theta-s))ds.\tag{6}
+\int g(s+i\pi)e^{-ips}H_\eta(\mu\sinh(\theta-s))ds=e^{-\pi p}\int g(s)e^{-ips}H_\eta(-\mu\sinh(\theta-s))ds.\qquad(6)
 ```
 
 Along the contour the argument of $`H_\eta`$ has nonnegative imaginary part, so $`|H_\eta|\le\|\eta\|_1`$, and $`g`$ gives convergence.

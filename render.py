@@ -101,9 +101,11 @@ def convert(md, commit):
         if s.startswith("```math"):
             j = lines.index("```", i)
             formula = "\n".join(lines[i + 1:j])
-            tag = re.search(r"\\tag\{\d+\}", formula)
-            if tag:
-                formula = r"\fit{\linewidth-2.5em}{" + formula.replace(tag[0], "") + "}" + tag[0]
+            # paper.md numbers formulas in plain text, because GitHub does not display \tag properly
+            number = re.search(r"\\qquad\((\d+)\)$", formula)
+            if number:
+                formula = (r"\fit{\linewidth-2.5em}{" + formula[:number.start()] + r"}\tag{"
+                           + number[1] + "}")
             else:
                 formula = r"\fit{\linewidth}{" + formula + "}"
             out.append("\\[\n" + formula + "\n\\]")
