@@ -25,7 +25,7 @@
 % Lean names, and links to Lean files at a fixed commit
 \newcommand{\lean}{\path}
 \newcommand{\repo}{https://github.com/Kuprel/oqm-n16}
-\newcommand{\commit}{0e1d6b824067716887bc31727184d37d4e65ca0a}
+\newcommand{\commit}{208c1b9ef75212e009f71a2cbf55098d5d9f906c}
 \newcommand{\src}[1]{\href{\repo/blob/\commit/N16/#1}{#1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{document}
@@ -53,7 +53,7 @@ So the gap between the two double cones is $d$. Bounded regions suffice, but the
 \textbf{Relation to other work.} None of the proofs below uses the following results, and I have not checked them.
 
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item \emph{No gap.} For $d=0$ Summers and Werner [2] proved $\beta=\sqrt2$.
+\item \emph{No gap.} For $d=0$ the violation is maximal, $\beta=\sqrt2$, by Corollary 3.2 of Summers and Werner [2]. They state it for the algebra of a wedge and its commutant, which by wedge duality is the algebra of the opposite wedge.
 \item \emph{Regions of fixed size.} PSI [1] claims $\beta=1$ for two double cones of radius $R$ with centres at distance $L\ge C_*R$, where $C_*$ is a very large constant. That is a different case, and it is not treated here. It does not contradict Corollary 2, where $R_0$ may depend on $d$.
 \item \emph{Another notion of distance.} On 19 December 2026, before this paper was finished, Bo Chen [3] posted a positive answer with a Lean proof to a version of the question in which ``far apart'' means that the spacetime interval between any point of one region and any point of the other is at least $D$. Its regions are cylinders that last for a time of order $D^2$. I found the proof here independently and saw [3] only afterwards. According to [3], for two wedges the ``positivity question at arbitrarily large finite wedge gap remains open''. Theorem 1 answers that question.
 \end{itemize}
@@ -238,7 +238,7 @@ In Lean, \texttt{rightWedge d} is $W_d$, \lean{leftWedge} is $W$, \texttt{double
 \section{Remarks}
 
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item \textbf{What is not answered.} The proof gives no useful estimate of the size of the violation or of $R_0$. According to [1], Summers and Werner proved $\beta\le1+2e^{-md}$, so the violation is very small when $md$ is large.
+\item \textbf{What is not answered.} The proof gives no useful estimate of the size of the violation or of $R_0$. Summers and Werner proved $\beta\le1+2e^{-md}$ (see [4, Proposition 4.5]), so the violation is very small when $md$ is large.
 \item \textbf{Literature.} I found no earlier proof of a violation at large $md$ for wedges. A search can miss one.
 \end{itemize}
 
@@ -248,8 +248,10 @@ In Lean, \texttt{rightWedge d} is $W_d$, \lean{leftWedge} is $W$, \texttt{double
 
 [1] D. Turturean, \emph{The vacuum Bell correlation of the massive free scalar field attains the classical bound for bounded regions beyond a finite separation}, full manuscript, \href{https://github.com/physical-superintelligence/oqp-batch-2026/tree/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp12-vacuum-bell-correlations}{Physical Superintelligence, October 2026}. Not peer reviewed.
 
-[2] S. J. Summers and R. F. Werner, \emph{The vacuum violates Bell's inequalities}, Phys. Lett. A 110, 257 (1985). I did not have access to this paper.
+[2] S. J. Summers and R. F. Werner, \emph{Maximal violation of Bell's inequalities for algebras of observables in tangent spacetime regions}, \href{https://www.numdam.org/item/AIHPA_1988__49_2_215_0/}{Ann. Inst. H. Poincar\'e A 49, 215 (1988)}.
 
 [3] Bo Chen, \emph{CHSH at arbitrarily large minimum spacelike interval}, \href{https://github.com/bochencs/pc285-vacuum-chsh-large-spacelike-interval-v2/tree/bf017f7d7ab8b51129586c8727db232d20dc26ec}{GitHub, 19 December 2026}, posted as a solution of problem PC-285 of \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3813}{Physics Commons}. The quotation is from \lean{GAP.md}. Not peer reviewed.
+
+[4] S. J. Summers, \emph{Yet more ado about nothing: the remarkable relativistic vacuum state}, \href{https://arxiv.org/abs/0802.1854v2}{arXiv:0802.1854}.
 
 \end{document}
