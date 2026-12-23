@@ -1,0 +1,255 @@
+% Build with Tectonic: tectonic N16.tex --outdir output/pdf
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,booktabs,longtable,array,graphicx,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{E5F3F0}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdfauthor={Brett Kuprel},
+  pdftitle={The vacuum of the massive free field violates CHSH at every separation, for wedges and for large double cones}}
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-14pt plus -3pt}{5pt}%
+  {\large\sffamily\bfseries\color{accent}}}
+\renewcommand\@seccntformat[1]{\csname the#1\endcsname.\hspace{0.5em}}
+\makeatother
+\newcommand{\slab}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+  \colorbox{shade}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+% a formula, scaled down slightly if it is wider than the first argument
+\newcommand{\fit}[2]{\sbox0{$\displaystyle#2$}%
+  \ifdim\wd0>\dimexpr#1\relax\resizebox{\dimexpr#1\relax}{!}{\usebox0}\else\usebox0\fi}
+% Lean names, and links to Lean files at a fixed commit
+\newcommand{\lean}{\path}
+\newcommand{\repo}{https://github.com/Kuprel/oqm-n16}
+\newcommand{\commit}{0e1d6b824067716887bc31727184d37d4e65ca0a}
+\newcommand{\src}[1]{\href{\repo/blob/\commit/N16/#1}{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont\raggedright The vacuum of the massive free field violates CHSH at every separation, for wedges and for large double cones\par}
+
+{\sffamily\color{accent}Brett Kuprel, 22 December 2026. Not peer reviewed. The results are proved in Lean 4, see Section 8.\par}
+
+\section{Question and answer}
+
+In the vacuum of a quantum field theory, observables in two spacelike separated regions can violate the CHSH inequality. \href{https://openquantumproblems.com/p/N16}{N16} asks whether some violation survives when the regions are arbitrarily far apart, for a massive free scalar field in 3+1 dimensions. The entry asks for the region geometry to be specified. With
+\[
+\beta(O_1,O_2)=\sup\tfrac12\,\big|\langle\Omega,(A_0(B_0+B_1)+A_1(B_0-B_1))\,\Omega\rangle\big|,
+\]
+the supremum running over self-adjoint contractions $A_0,A_1\in\mathfrak A(O_1)$ and $B_0,B_1\in\mathfrak A(O_2)$, the question is whether $\beta>1$ occurs at arbitrarily large separation. \textbf{The answer is yes, for wedges and for sufficiently large double cones.}
+
+\slab{\textbf{Theorem 1.} Let $m>0$ and $d>0$. For the wedges $W=\{x^1<-|x^0|\}$ and $W_d=\{x^1>d+|x^0|\}$, whose edges are at distance $d$, the vacuum of the free scalar field of mass $m$ satisfies $\beta(W,W_d)>1$.}
+
+\slab{\textbf{Corollary 2.} For all $m,d>0$ there is $R_0$ such that $\beta(O_1,O_2)>1$ for any two double cones of radius $R\ge R_0$ whose centres are at equal times and at distance $2R+d$.}
+
+So the gap between the two double cones is $d$. Bounded regions suffice, but their size depends on the gap.
+
+\textbf{Idea.} Hardy's paradox can be hidden in rare events. Alice has a mode that is excited with a tiny probability of order $\varepsilon^2$. Bob has an observable that predicts the phase of this excitation, and a rare event that implies it. CHSH is violated if Bob's prediction is good enough compared with the probability of the rare event, however small that probability is. For wedges this can be arranged with wave packets of boost frequency $p\to\infty$. They sit at distance $p/m$ from the edges, and the gap $d$ becomes negligible in comparison.
+
+\textbf{Relation to other work.} None of the proofs below uses the following results, and I have not checked them.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{No gap.} For $d=0$ Summers and Werner [2] proved $\beta=\sqrt2$.
+\item \emph{Regions of fixed size.} PSI [1] claims $\beta=1$ for two double cones of radius $R$ with centres at distance $L\ge C_*R$, where $C_*$ is a very large constant. That is a different case, and it is not treated here. It does not contradict Corollary 2, where $R_0$ may depend on $d$.
+\item \emph{Another notion of distance.} On 19 December 2026, before this paper was finished, Bo Chen [3] posted a positive answer with a Lean proof to a version of the question in which ``far apart'' means that the spacetime interval between any point of one region and any point of the other is at least $D$. Its regions are cylinders that last for a time of order $D^2$. I found the proof here independently and saw [3] only afterwards. According to [3], for two wedges the ``positivity question at arbitrarily large finite wedge gap remains open''. Theorem 1 answers that question.
+\end{itemize}
+
+\section{Setting}
+
+\textbf{The field.} Write $\omega(\mathbf p)=\sqrt{m^2+|\mathbf p|^2}$. For a real test function $F$ on spacetime (smooth, compact support) let
+\[
+(\kappa F)(\mathbf p)=\int e^{i(\omega(\mathbf p)x^0-\mathbf p\cdot\mathbf x)}F(x)\,d^4x,\qquad \langle F,G\rangle=\int\overline{\kappa F}\,\kappa G\,\frac{d^3p}{2(2\pi)^3\omega(\mathbf p)} .
+\]
+A \emph{vacuum Weyl system} consists of unitaries $W(F)$ on a Hilbert space and a unit vector $\Omega$, cyclic for them, with
+\[
+W(F)W(G)=e^{-i\mathrm{Im}\,\langle F,G\rangle}W(F+G),\qquad\langle\Omega,W(F)\Omega\rangle=e^{-\langle F,F\rangle/2}.
+\]
+Such a system exists for every $m>0$ (the Fock representation). $\mathfrak A(O)$ is the von Neumann algebra generated by the $W(F)$ with $\mathrm{supp}\,F\subset O$.
+
+\textbf{Modes.} Extend $\langle\cdot,\cdot\rangle$ sesquilinearly to complex test functions, and let $\bar F$ be the complex conjugate of $F$. A \emph{mode} is a complex test function $F=F_1+iF_2$ with
+\[
+\langle\bar F,F\rangle=0,\qquad p:=\langle F,F\rangle<q:=\langle\bar F,\bar F\rangle .
+\]
+Put $C=q-p$ and $n=p/C$. For $\zeta=x+iy\in\mathbb C$ let $W_F(\zeta)=W\big(\tfrac{2}{\sqrt C}(yF_1-xF_2)\big)$. A short computation gives
+\[
+W_F(\zeta)W_F(w)=e^{i\mathrm{Im}\,(\zeta\bar w)}W_F(\zeta+w),\tag{1}
+\]
+so $W_F(\zeta)=e^{\zeta a^*-\bar\zeta a}$ for an annihilation operator $a$, and $n$ is its mean occupation number in the vacuum. $W_F$ is strongly continuous. If $F,G$ are two modes with
+\[
+\langle F,G\rangle=\langle\bar F,\bar G\rangle=0,\qquad\langle\bar F,G\rangle=\langle\bar G,F\rangle=T,\tag{2}
+\]
+then, with $M=T/\sqrt{C_FC_G}$,
+\[
+\langle\Omega,W_F(\zeta)W_G(w)\Omega\rangle=\exp\!\big(-(n_F+\tfrac12)|\zeta|^2-(n_G+\tfrac12)|w|^2+2\mathrm{Re}\,(\zeta w\bar M)\big).\tag{3}
+\]
+\section{Coherent-state observables}
+
+For a mode with Weyl operators $W(\zeta)$ and $\alpha\in\mathbb C$, let $P_\alpha$ be the operator
+\[
+P_\alpha\psi=\frac1\pi\int_{\mathbb C}e^{-|\zeta|^2/2}\,e^{2i\mathrm{Im}\,(\alpha\bar\zeta)}\,W(\zeta)\psi\;d^2\zeta .
+\]
+From (1) and Gaussian integration, $P_\alpha=P_\alpha^*=P_\alpha^2$ and $P_\alpha P_\beta P_\alpha=e^{-|\alpha-\beta|^2}P_\alpha$. It is the projection onto the coherent state $\alpha$ (tensored with the identity on the multiplicity space), and it lies in every von Neumann algebra that contains all $W(\zeta)$.
+
+For real $\beta>0$ put $s=\sqrt{1-e^{-4\beta^2}}$ and $X=(P_\beta-P_{-\beta})/s$. The relation above gives $X^3=X$, so $\|X\|\le1$. Let $a$ be a mode in $\mathfrak A(O_1)$ and $b,c$ modes in $\mathfrak A(O_2)$, such that $(a,b)$ and $(a,c)$ satisfy (2) with correlations $M_b$ and $M_c$. For real $\alpha$ take
+\[
+A_0=2P^a_\alpha-1,\qquad A_1=2P^a_{-\alpha}-1,\qquad B_0=2P^b_0-1,\qquad B_1=(P^c_\beta-P^c_{-\beta})/s .
+\]
+These are self-adjoint contractions. The modes $b$ and $c$ do not commute, and need not. Integrating (3) gives, for real $\alpha,\beta$ and $\Delta=(1+n_a)(1+n_b)-|M|^2>0$,
+\[
+\langle\Omega,P^a_\alpha P^b_\beta\Omega\rangle=\Phi(n_a,n_b,M;\alpha,\beta):=\frac1\Delta\exp\!\Big(-\frac{(1+n_b)\alpha^2+(1+n_a)\beta^2-2\alpha\beta\mathrm{Re}\,M}{\Delta}\Big),
+\]
+and $\langle\Omega,P^a_\alpha\Omega\rangle=e^{-\alpha^2/(1+n_a)}/(1+n_a)$. So the CHSH expression $\langle\Omega,(A_0(B_0+B_1)+A_1(B_0-B_1))\Omega\rangle$ equals
+\[
+\fit{\linewidth}{S=2\Big(4\Phi(n_a,n_b,M_b;\alpha,0)-\frac{2e^{-\alpha^2/(1+n_a)}}{1+n_a}-\frac2{1+n_b}+1\Big)+\frac4s\Big(\Phi(n_a,n_c,M_c;\alpha,\beta)-\Phi(n_a,n_c,M_c;\alpha,-\beta)\Big).}
+\]
+\textbf{Lemma 3.} Let $Q>0$ and $\vartheta\in\mathbb C$ with $|\vartheta|^2>\frac34$. Consider a sequence of parameters and $\varepsilon\to0^+$ with
+\[
+\frac{n_a}{\varepsilon^2}\to Q,\quad\frac{n_b}{\varepsilon^2}\to\frac1Q,\quad n_c\to0,\quad\frac{M_b}\varepsilon\to\frac{\vartheta}{\sqrt Q},\quad\frac{M_c}\varepsilon\to\sqrt Q .
+\]
+Then there is $\beta>0$ such that $S>2$ for $\alpha=\sqrt Q\,\varepsilon$ and all sufficiently late members of the sequence.
+
+\emph{Proof.} Expand to second order in $\varepsilon$ with $\beta$ fixed. The first bracket contributes through $\Delta_b-1\sim(Q+\frac1Q-\frac{|\vartheta|^2}Q)\varepsilon^2$, and the second difference is asymptotically $4Q\beta e^{-\beta^2}\varepsilon^2$. The result is
+\[
+\frac{S/2-1}{\varepsilon^2}\to-4Q\,\big(1-\kappa(\beta)\big)+\frac{2(2|\vartheta|^2-1)}Q,\qquad\kappa(\beta)=\frac{2\beta e^{-\beta^2}}{\sqrt{1-e^{-4\beta^2}}} .
+\]
+Since $1-e^{-4\beta^2}\le4\beta^2$, $\kappa(\beta)\ge e^{-\beta^2}\ge1-\beta^2$. So the limit is positive for small $\beta$. $\square$
+
+It remains to find modes in the two wedges with these limits.
+
+\section{Wave packets}
+
+A \emph{packet} around the edge $x^1=e$ with orientation $\sigma=\pm1$ is the complex test function
+\[
+F(x)=\frac1y\,G(s)\,\eta(y)\,\zeta(x^2,x^3)\quad\text{at}\quad x^0=-\sigma y\sinh s,\;\;x^1=e+\sigma y\cosh s,\;\;y>0,
+\]
+and $F=0$ elsewhere. Here $G,\zeta$ are complex and $\eta$ is real, all smooth with compact support, and $\mathrm{supp}\,\eta\subset(0,\infty)$. For $\sigma=1$ the packet lives in the right wedge of its edge, where $x^1-|x^0|=e+ye^{-|s|}$. For $\sigma=-1$, $e=0$ it lives in $W$.
+
+For $k\in\mathbb R^2$ let $\mu(k)=\sqrt{m^2+k^2}$, and write momenta as $p^1=-\mu(k)\sinh\theta$, $(p^2,p^3)=k$. Then $\omega=\mu\cosh\theta$ and $dp^1/\omega=d\theta$ up to orientation. The Jacobian of $(y,s)\mapsto(x^0,x^1)$ is $y$ in absolute value. So
+\[
+\fit{\linewidth-2.5em}{\kappa F(k,\theta)=\hat\zeta(k)\,e^{ie\mu\sinh\theta}\int G(s)\,H_\eta\big(\sigma\mu\sinh(\theta-s)\big)ds,\qquad\langle F,F'\rangle=\frac1{2(2\pi)^3}\int d^2k\int d\theta\,\overline{\kappa F}\,\kappa F',}\tag{4}
+\]
+with $H_\eta(q)=\int\eta(y)e^{iqy}dy$ and $\hat\zeta(k)=\int\zeta(z)e^{-ik\cdot z}d^2z$. The conjugate packet $\bar F$ has the profiles $\bar G,\eta,\bar\zeta$.
+
+\textbf{Charge.} Fix an even bump function $\chi_1\ge0$ on $\mathbb R$ and let $\zeta_0(x,y)=(x+iy)\,\chi_1(x)\chi_1(y)$. Under a rotation of $k$ by $90^\circ$, $\hat\zeta_0$ is multiplied by $i$ or $-i$. So if one packet has the transverse profile $\zeta_0$ and another has $\bar\zeta_0$, their inner product changes sign under this rotation, and \textbf{it is zero}.
+
+\textbf{Locality.} Let $F$ be a packet with $\sigma=-1$, $e=0$ and $F'$ one with $\sigma=1$, $e'\ge0$. Then $\langle\bar F,F'\rangle=\langle\bar F',F\rangle$. Indeed, after $k\to-k$ on one side, both are integrals of the same analytic function of $\theta$, taken over $\mathrm{Im}\,\theta=0$ and $\mathrm{Im}\,\theta=\pi$. For $0\le\lambda\le\pi$ we have $\mathrm{Im}\,\sinh(\theta+i\lambda)=\cosh\theta\sin\lambda\ge0$, so $|e^{ie'\mu\sinh}|\le1$, and $H_\eta$ is bounded by a constant times $(1+|q|^2)^{-1}$ on $\mathrm{Im}\,q\ge0$. With $|\sinh(\theta+i\lambda)|\ge|\theta|$ this justifies the shift of contour.
+
+\textbf{Shift in $s$.} Let $g(z)=e^{-z^2/2\tau^2}$. In the same way, for $\mu>0$ and real $\theta,p$,
+\[
+\int g(s)e^{ips}H_\eta(-\mu\sinh(\theta-s))ds=e^{-\pi p}\int g(s+i\pi)e^{ips}H_\eta(\mu\sinh(\theta-s))ds,\tag{5}
+\]
+\[
+\int g(s+i\pi)e^{-ips}H_\eta(\mu\sinh(\theta-s))ds=e^{-\pi p}\int g(s)e^{-ips}H_\eta(-\mu\sinh(\theta-s))ds.\tag{6}
+\]
+Along the contour the argument of $H_\eta$ has nonnegative imaginary part, so $|H_\eta|\le\|\eta\|_1$, and $g$ gives convergence.
+
+\section{The three modes}
+
+Let $\chi$ be a smooth cutoff, equal to 1 on $[-1,1]$ and to 0 outside $[-2,2]$, and $\eta_0$ a bump function that is positive exactly on $(\frac12,\frac32)$. For $Y=1,2,3,\dots$ let $p=mY$, $\varepsilon=e^{-\pi mY}$ and $\eta(y)=\eta_0(y/Y)$. Define packets by
+
+{\begin{longtable}{lllll}
+\toprule
+\textbf{packet} & \textbf{$\sigma$} & \textbf{$e$} & \textbf{$G(s)$} & \textbf{$\zeta$} \\
+\midrule
+\endhead
+$A$ & $-1$ & 0 & $\chi(s/Y)\,g(s)\,e^{ips}$ & $\zeta_0$ \\
+$B$ & $1$ & $d$ & $\chi(s/Y)\,g(s+i\pi)\,e^{-ips}$ & $\bar\zeta_0$ \\
+$\bar C$ & $1$ & 0 & $\chi(4s/(1+\log Y))\,g(s+i\pi)\,e^{ips}$ & $\zeta_0$ \\
+\bottomrule
+\end{longtable}}
+
+$A$ is supported in $W$ and $B$ in $W_d$. On the support of $\bar C$ we have $x^1-|x^0|=ye^{-|s|}\ge\frac Y2e^{-(1+\log Y)/2}$, which grows like $\sqrt Y$. So \textbf{$C$ is supported in $W_d$ as soon as $Y$ is large.} This is where the gap $d$ becomes negligible.
+
+\textbf{Limits.} Let $M(k)=\frac{2\pi}\mu\,\eta_0(m/\mu)$. For fixed $k,\theta$, as $Y\to\infty$,
+\[
+\begin{aligned}
+e^{ip\theta}\,\kappa\bar A&\to\overline{\hat\zeta_0(-k)}\,M\,g(\theta), & \varepsilon^{-1}e^{-ip\theta}\,\kappa A&\to\hat\zeta_0(k)\,M\,g(\theta+i\pi),\\
+\varepsilon^{-1}e^{ip\theta}\,\kappa B&\to\overline{\hat\zeta_0(-k)}\,M\,e^{id\mu\sinh\theta}g(\theta), & e^{-ip\theta}\,\kappa\bar B&\to\hat\zeta_0(k)\,M\,e^{id\mu\sinh\theta}\,\overline{g(\theta+i\pi)},\\
+e^{-ip\theta}\,\kappa\bar C&\to\hat\zeta_0(k)\,M\,g(\theta+i\pi), & e^{ip\theta}\,\kappa C&\to0 .
+\end{aligned}
+\]
+\emph{Proof.} Substitute $s=\theta-t/Y$. As $H_\eta(q)=Y H_{\eta_0}(Yq)$, the integral in (4) becomes, up to the phase, $\int f(\theta-\frac tY)\,e^{\pm imt}\,H_{\eta_0}(\pm'Y\mu\sinh\frac tY)\,dt$ with a smooth $f$. It converges to $f(\theta)\int e^{\pm imt}H_{\eta_0}(\pm'\mu t)dt$, which by Fourier inversion is $f(\theta)\frac{2\pi}\mu\eta_0(m/\mu)$ if the two signs are opposite and $f(\theta)\frac{2\pi}\mu\eta_0(-m/\mu)=0$ if they are equal. This settles $\bar A,\bar B,\bar C,C$. For $A$ and $B$ first remove the cutoff $\chi$. This costs $O\big(Y\int_{|s|\ge Y}(1+s^2)|g|\,ds\big)$, which is smaller than $\varepsilon$ by any exponential factor. Then use (5) and (6), which produce the factor $\varepsilon=e^{-\pi p}$. $\square$
+
+All six functions are bounded by a constant times $|\hat\zeta_0(\pm k)|/(1+\theta^2)$, uniformly in $Y\ge1$. This follows from $|H_{\eta_0}(q)|\le c(1+q^2)^{-2}$, $|Y\mu\sinh(t/Y)|\ge m|t|$ and $1+\theta^2\le2(1+(\theta-u)^2)(1+u^2)$. So the inner products (4) converge by dominated convergence.
+
+\textbf{Inner products.} Let $Q=e^{\pi^2/\tau^2}$, so that $|g(\theta+i\pi)|^2=Q\,g(\theta)^2$, and
+\[
+K=\frac1{2(2\pi)^3}\int|\hat\zeta_0|^2M^2d^2k\int g^2d\theta,\qquad\vartheta=\frac{\iint|\hat\zeta_0(-k)|^2M(k)^2g(\theta)^2e^{id\mu\sinh\theta}\,d\theta\,d^2k}{\iint|\hat\zeta_0(k)|^2M(k)^2g(\theta)^2\,d\theta\,d^2k}.
+\]
+$K>0$, because $\hat\zeta_0\ne0$ and $M\neq0$ at suitable small $k\ne0$. Then
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $\langle A,A\rangle/\varepsilon^2\to KQ$ and $\langle\bar A,\bar A\rangle\to K$;
+\item $\langle B,B\rangle/\varepsilon^2\to K$ and $\langle\bar B,\bar B\rangle\to KQ$;
+\item $\langle C,C\rangle\to0$ and $\langle\bar C,\bar C\rangle\to KQ$;
+\item $\langle\bar A,B\rangle/\varepsilon\to K\vartheta$ and $\langle\bar C,A\rangle/\varepsilon\to KQ$.
+\end{itemize}
+
+\textbf{Choice of $\tau$.} $M(k)\ne0$ only if $\mu<2m$. So $|1-\vartheta|\le2dm\int|\sinh\theta|g^2\big/\!\int g^2$, which tends to 0 as $\tau\to0$. Fix $\tau$ with $|1-\vartheta|\le\frac1{10}$. Then $|\vartheta|^2>\frac34$.
+
+\section{Proof of Theorem 1 and Corollary 2}
+
+\emph{Theorem 1.} By the charge argument, $\langle\bar A,A\rangle=\langle\bar B,B\rangle=\langle\bar C,C\rangle=0$, and all inner products required to vanish in (2) vanish for the pairs $(A,B)$ and $(A,C)$. By locality, $\langle\bar A,B\rangle=\langle\bar B,A\rangle$ and $\langle\bar A,C\rangle=\langle\bar C,A\rangle$. The limits show that for large $Y$ all three are modes, with
+\[
+\fit{\linewidth}{\frac{n_a}{\varepsilon^2}\to\frac{KQ}K=Q,\quad\frac{n_b}{\varepsilon^2}\to\frac K{KQ}=\frac1Q,\quad n_c\to0,\quad\frac{M_b}\varepsilon\to\frac{K\vartheta}{\sqrt{K\cdot KQ}}=\frac\vartheta{\sqrt Q},\quad\frac{M_c}\varepsilon\to\frac{KQ}{\sqrt{K\cdot KQ}}=\sqrt Q .}
+\]
+Lemma 3 gives $S>2$ for some $Y$. The observables lie in $\mathfrak A(W)$ and $\mathfrak A(W_d)$. $\blacksquare$
+
+\emph{Corollary 2.} The six real test functions used in the proof have compact support in the open sets $W$ and $W_d$. The double cone of radius $R$ centred at $(0,-Re_1)$ lies in $W$, these cones increase with $R$, and their union is $W$. The same holds for the double cones centred at $(0,(d+R)e_1)$ and $W_d$. So for $R\ge R_0$ the supports lie in the double cones, where $R_0$ depends only on $m$ and $d$. A Euclidean motion combined with a time translation takes this pair of cones to any other pair as in the corollary, and it leaves all inner products $\langle F,G\rangle$ unchanged. $\blacksquare$
+
+\section{The two algebras commute}
+
+CHSH is only meaningful if the observables of the two parties commute. For real test functions $F$ supported in $W$ and $G$ supported in $W_d$, $d\ge0$, the contour shift of Section 4 applies to $\kappa F$ and $\kappa G$ themselves. The decay in $\theta$ comes from two integrations by parts along $x^1$. The result is $\langle F,G\rangle=\langle G,F\rangle$, so $\mathrm{Im}\,\langle F,G\rangle=0$, the operators $W(F)$ and $W(G)$ commute, and so do $\mathfrak A(W)$ and $\mathfrak A(W_d)$. By Euclidean invariance the same holds for the double cones in Corollary 2.
+
+\section{Formalization}
+
+Theorem 1, Corollary 2, Lemma 3 and the numbered formulas are proved in Lean 4 with Mathlib, in the package \href{\repo/tree/\commit/N16}{N16}. The code contains no \lean{sorry}, and Lean reports only its three standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. No result from the literature is assumed. Comments that no proof uses are not in Lean: the idea and the relation to other work in Section 1, the reading of a mode as an annihilation operator with a mean occupation number and of $P_\alpha$ as a coherent state, and Section 9.
+
+The definitions of the field, of vacuum Weyl systems and of the local algebras are copied unchanged from the formalization of PSI [1]. Nothing else was taken from it.
+
+{\small\begin{longtable}{@{}L{.27\linewidth}L{.36\linewidth}L{.31\linewidth}@{}}
+\toprule
+\textbf{Here} & \textbf{Lean} & \textbf{File} \\
+\midrule
+\endhead
+Definitions of Section 2 & \lean{FreeFieldVacuum}, \lean{localAlgebra}, \lean{leftWedge}, \lean{rightWedge}, \lean{doubleCone} & \src{Field/Defs.lean} \\
+\textbf{Theorem 1, Corollary 2, existence and commutation in one statement} & \lean{vacuum_bell_correlations} & \src{Main.lean} \\
+Theorem 1 & \lean{wedge_violation}, \lean{one_lt_bellCorrelation_wedges} & \src{Main.lean} \\
+Corollary 2 & \lean{one_lt_bellCorrelation_doubleCones} & \src{Main.lean} \\
+Existence of a vacuum Weyl system & \lean{freeFieldVacuum_exists} & \src{Field/Existence.lean} \\
+Modes, (1)–(3) & \lean{weylMode_of_gauge}, \lean{jointGauss_of_gauge} & \src{Violation/Modes.lean} \\
+Observables and the value $S$ & \lean{chsh_of_modes} & \src{Violation/CoherentStates.lean} \\
+Lemma 3 & \lean{chshForm_eventually} & \src{Violation/RareExcitations.lean} \\
+Packets and (4) & \lean{ctInner_toCT}, \lean{Packet.support_left}, \lean{Packet.support_right} & \src{Violation/PacketSupport.lean} \\
+Charge, locality, (5), (6) & \lean{ampInner_charge}, \lean{ampInner_local}, \lean{shift1}, \lean{shift2} & \src{Violation/PacketIdentities.lean} \\
+The three modes & \lean{packA}, \lean{packB}, \lean{packC} & \src{Violation/ThreePackets.lean} \\
+Limits in Section 5 & \lean{packets_asymptotics} & \src{Violation/PacketLimits.lean} \\
+Section 6, choice of $Y$ & \lean{exists_good} & \src{Violation/GoodModes.lean} \\
+Section 7 & \lean{localAlgebra_commute} & \src{Regions/Commute.lean}, \src{Regions/Locality.lean} \\
+\bottomrule
+\end{longtable}}
+
+In Lean, \texttt{rightWedge d} is $W_d$, \lean{leftWedge} is $W$, \texttt{doubleCone (t, x) R} is the double cone of radius $R$ centred at $(t,x)$, and \texttt{bellCorrelation V O$_1$ O$_2$} is $\beta(O_1,O_2)$ in the vacuum Weyl system \lean{V}. The theorems hold for every \lean{V}, and $R_0$ does not depend on \lean{V}.
+
+\section{Remarks}
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{What is not answered.} The proof gives no useful estimate of the size of the violation or of $R_0$. According to [1], Summers and Werner proved $\beta\le1+2e^{-md}$, so the violation is very small when $md$ is large.
+\item \textbf{Literature.} I found no earlier proof of a violation at large $md$ for wedges. A search can miss one.
+\end{itemize}
+
+\textbf{AI use.} Brett Kuprel chose the problem and directed the project. Claude (Anthropic) found the proofs, wrote the Lean code, searched the literature and wrote this paper.
+
+\section*{References}
+
+[1] D. Turturean, \emph{The vacuum Bell correlation of the massive free scalar field attains the classical bound for bounded regions beyond a finite separation}, full manuscript, \href{https://github.com/physical-superintelligence/oqp-batch-2026/tree/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp12-vacuum-bell-correlations}{Physical Superintelligence, October 2026}. Not peer reviewed.
+
+[2] S. J. Summers and R. F. Werner, \emph{The vacuum violates Bell's inequalities}, Phys. Lett. A 110, 257 (1985). I did not have access to this paper.
+
+[3] Bo Chen, \emph{CHSH at arbitrarily large minimum spacelike interval}, \href{https://github.com/bochencs/pc285-vacuum-chsh-large-spacelike-interval-v2/tree/bf017f7d7ab8b51129586c8727db232d20dc26ec}{GitHub, 19 December 2026}, posted as a solution of problem PC-285 of \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3813}{Physics Commons}. The quotation is from \lean{GAP.md}. Not peer reviewed.
+
+\end{document}
